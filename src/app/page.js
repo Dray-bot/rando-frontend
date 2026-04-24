@@ -1,65 +1,111 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { SignInButton, SignUpButton, useUser } from "@clerk/nextjs"
+import { useRouter } from "next/navigation"
+import { useEffect } from "react"
+import { motion } from "framer-motion"
+import Image from "next/image"
+
+export default function Landing() {
+  const { isSignedIn } = useUser()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (isSignedIn) router.push("/main")
+  }, [isSignedIn])
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
+
+      {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-0">
+        <div className="relative w-full h-full">
+          <Image
+            fill
+            objectFit="cover"
+            src="/images/linewave.png"
+            alt="background"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+
+      {/* OVERLAYS */}
+      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-purple-600/20" />
+
+      {/* CONTENT */}
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative z-10 text-center text-white"
+      >
+
+        {/* TITLE */}
+        <motion.h1
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="text-7xl font-black tracking-tight"
+        >
+          Rando
+        </motion.h1>
+
+        {/* SUBTEXT */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.85 }}
+          transition={{ delay: 0.35 }}
+          className="mt-4 text-white/80 max-w-md mx-auto"
+        >
+          Step into a random moment with someone new. No scripts. No expectations. Just real presence.
+        </motion.p>
+
+        {/* BUTTONS */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="mt-10 flex gap-4 justify-center"
+        >
+
+          {/* SIGN UP */}
+          <SignUpButton mode="modal">
+            <button className="px-8 py-3 rounded-xl bg-purple-600 text-white font-medium
+              transition-all duration-300
+              hover:scale-105 hover:bg-purple-500 hover:shadow-xl hover:shadow-purple-500/30
+              active:scale-95">
+              Get Started
+            </button>
+          </SignUpButton>
+
+          {/* SIGN IN */}
+          <SignInButton mode="modal">
+            <button className="px-8 py-3 rounded-xl border border-white/40 text-white
+              transition-all duration-300
+              hover:scale-105 hover:bg-white/10
+              active:scale-95">
+              Welcome Back
+            </button>
+          </SignInButton>
+
+        </motion.div>
+
+      </motion.div>
+
+      {/* FLOATING EFFECTS */}
+      <motion.div
+        animate={{ y: [0, -15, 0] }}
+        transition={{ repeat: Infinity, duration: 4 }}
+        className="absolute top-20 left-20 w-2 h-2 bg-purple-400 rounded-full"
+      />
+
+      <motion.div
+        animate={{ y: [0, 20, 0] }}
+        transition={{ repeat: Infinity, duration: 5 }}
+        className="absolute bottom-24 right-24 w-3 h-3 bg-white/60 rounded-full"
+      />
+
     </div>
-  );
+  )
 }
